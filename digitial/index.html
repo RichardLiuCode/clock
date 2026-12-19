@@ -6,25 +6,78 @@
   <title>00:00:00</title>
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/481/481774.png">
   <script src="script.js" defer></script>
-  <link rel="stylesheet" href="style.css">
+ <script src="/digitial/ace-builds-master/src-noconflict/ace.js" type="text/javascript" charset="utf-8"></script> <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <div class="topBar">
     <div class="optionsWrapper">
-      <div class="twelveAndTwentyFourHoursSwitch">
-        <input type="checkbox" id="twelveAndTwentyFourHoursCheckbox">
-        <div class="hoursSwitchThumb"></div>
-        <label class="twelveHoursLabel">12 Hours</label>
-        <label class="twentyFourHoursLabel">24 Hours</label>
-      </div>
-
-      <div class="showSecondsSwitch">
-        <input type="checkbox" id="showSecondsCheckbox">
-        <label class="showSecondsLabel">Show Seconds</label>
-      </div>
       <div class="selectTheme">
         <button id="selectThemeButton">Theme</button>
+      </div>
+    </div>
+    <div id="themeSelectorPopup">
+      <div class="themeSelectorWrapper">
+        <div>
+          <ul class="themeSelectorOptionsList">
+            <li>
+              <div class="ThemeModeSwitch">
+                <input type="checkbox" id="ThemeModeCheckbox">
+                <div class="ThemeSwitchThumb"></div>
+                <label class="lightModeLabel">Light</label>
+                <label class="darkModeLabel">Dark</label>
+              </div>
+            </li>
+            <li>
+              <div class="colorSelectorWrapper">
+                <label class="optionLabel">Text Color:</label>
+                <div>
+                  <input type="color">
+                </div>
+              </div>
+            </li>
+            <li>
+
+            </li>
+            <li>
+              <div class="colorSelectorWrapper">
+                <label class="optionLabel">Background Color:</label>
+                <div>
+                  <input type="color">
+                </div>
+              </div>
+            </li>
+            <li>
+              <label class="optionLabel">Text Size:</label>
+              <div class="textSizeSelector">
+                <input type="range">
+                <label>Size: 12px</label>
+              </div>
+            </li>
+            <li>
+              <div class="twelveAndTwentyFourHoursSwitch">
+                <input type="checkbox" id="twelveAndTwentyFourHoursCheckbox">
+                <div class="hoursSwitchThumb"></div>
+                <label class="twelveHoursLabel">12 Hours</label>
+                <label class="twentyFourHoursLabel">24 Hours</label>
+              </div>
+            </li>
+            <li>
+              <div class="showSecondsSwitch">
+                <input type="checkbox" id="showSecondsCheckbox">
+                <label class="showSecondsLabel">Show Seconds</label>
+              </div>
+            </li>
+            <li>
+              <label> Add Custom CSS </label>
+              <div>
+                <div id="cssEditor">
+
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

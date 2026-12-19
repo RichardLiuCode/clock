@@ -8,6 +8,10 @@ body {
     background-color: white;
 }
 
+label {
+    color: rgb(35, 39, 119);
+}
+
 @font-face {
     font-family: "DigitialClock";
     src: url("./digit-tech/DigitTech7-Regular.ttf") format("truetype");
@@ -45,16 +49,19 @@ body {
 
 .twelveAndTwentyFourHoursSwitch,
 .showSecondsSwitch,
-.selectTheme {
+.selectTheme,
+.ThemeModeSwitch {
     position: relative;
     width: 200px;
     height: 30px;
     background-color: rgb(105, 156, 213);
     border-radius: 5px;
     box-shadow: inset 0px 0px 2px 2px rgb(4, 68, 146);
+    margin-bottom: 5px;
 }
 
-.twelveHoursLabel {
+.twelveHoursLabel,
+.lightModeLabel {
     position: absolute;
     top: 3px;
     left: 10px;
@@ -63,7 +70,8 @@ body {
     pointer-events: none;
 }
 
-.twentyFourHoursLabel {
+.twentyFourHoursLabel,
+.darkModeLabel {
     position: absolute;
     top: 3px;
     right: 10px;
@@ -72,7 +80,8 @@ body {
     pointer-events: none;
 }
 
-#twelveAndTwentyFourHoursCheckbox {
+#twelveAndTwentyFourHoursCheckbox,
+#ThemeModeCheckbox {
     cursor: pointer;
     margin: 0px;
     width: 100%;
@@ -81,6 +90,7 @@ body {
 }
 
 .hoursSwitchThumb,
+.ThemeSwitchThumb,
 #selectThemeButton {
     position: absolute;
     top: 2px;
@@ -94,8 +104,20 @@ body {
     transition: 0.5s;
 }
 
+.ThemeModeSwitch {
+    width: 125px;
+}
+
+.ThemeSwitchThumb {
+    width: 61px;
+}
+
 #twelveAndTwentyFourHoursCheckbox:checked+.hoursSwitchThumb {
     left: 99px;
+}
+
+#ThemeModeCheckbox:checked+.ThemeSwitchThumb {
+    left: 62px;
 }
 
 #clock {
@@ -137,4 +159,62 @@ body {
     cursor: pointer;
     width: 80px;
     border: 0px;
+}
+
+#themeSelectorPopup {
+    width: 350px;
+    height: fit-content;
+    background-color: #a3c5f5;
+    position: absolute;
+    top: 55px;
+    right: 10px;
+    z-index: 90;
+    box-sizing: border-box;
+}
+
+#themeSelectorPopup .themeSelectorWrapper {
+    padding: 10px;
+}
+
+.themeSelectorOptionsList {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.themeSelectorOptionsList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+.colorSelectorWrapper {
+    width: 200px;
+    height: 30px;
+    background-color: rgb(105, 156, 213);
+    border-radius: 5px;
+    box-shadow: inset 0px 0px 2px 2px rgb(4, 68, 146);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.colorSelectorWrapper label {
+    margin-left: 7px;
+}
+
+.colorSelectorWrapper div {
+    margin-right: 2px;
+}
+
+.colorSelectorWrapper div input[type="color"] {
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    width: 40px;
+    height: 27px;
+    background: none;
 }

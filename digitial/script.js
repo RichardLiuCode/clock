@@ -1,8 +1,19 @@
+let amOrpm = "A.M.";
+window.addEventListener("load", function () {
+  if (!window.location.search) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("12hours", "true");
+    window.history.replaceState({}, "", url);
+  }
+});
 function updateClock() {
+  if (window.parent != window.self) {
+    document.getElementsByClassName("topBar")[0].style.display = "none";
+  }
+
   const urlSearchParams = new URLSearchParams(window.location.search);
   let twelveHours = urlSearchParams.get("12hours");
   let showSeconds = urlSearchParams.get("showSeconds");
-
 
   var now = new Date();
   var hours = now.getHours();
@@ -13,7 +24,7 @@ function updateClock() {
       hours = hours - 12;
       amOrpm = "P.M.";
     }
-    var timeString = "<span style='font-family:DigitialClock;'>"+hours.toString().padStart(2, "0") + "</span>:<span style='font-family:DigitialClock;'>" + minutes.toString().padStart(2, "0")+"</span>";
+    var timeString = "<span style='font-family:DigitialClock;'>" + hours.toString().padStart(2, "0") + "</span>:<span style='font-family:DigitialClock;'>" + minutes.toString().padStart(2, "0") + "</span>";
 
   } else {
     var timeString = `<span style='font-family:DigitialClock;'>${hours.toString().padStart(2, "0")}</span>:<span style='font-family:DigitialClock;'>${minutes.toString().padStart(2, "0")}</span>`;
@@ -62,11 +73,5 @@ document.getElementById("showSecondsCheckbox").addEventListener("change", functi
     url.searchParams.set("showSeconds", "false");
     window.history.replaceState({}, "", url);
 
-  }
-});
-
-window.addEventListener("load", function () {
-  if (window.parent != window.self) {
-    document.getElementsByClassName("topBar")[0].style.display = "none";
   }
 });
