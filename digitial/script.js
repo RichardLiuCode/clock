@@ -75,3 +75,23 @@ document.getElementById("showSecondsCheckbox").addEventListener("change", functi
 
   }
 });
+
+document.getElementById("backgroundColorSelector").addEventListener("change", function () {
+  document.getElementById("Background").style.backgroundColor = this.value;
+});
+
+document.getElementById("textColorSelector").addEventListener("change", function () {
+  document.getElementById("clock").style.color = this.value;
+});
+
+let cssEditor = ace.edit("cssEditor");
+cssEditor.setTheme("ace/theme/chrome");
+cssEditor.session.setMode("ace/mode/css");
+document.getElementById('cssEditor').style.fontSize = '12px';
+
+cssEditor.on("change", function () {
+  const customCSSValue = cssEditor.getValue().toString();
+  const blob = new Blob([customCSSValue]);
+  const customCSSURL = URL.createObjectURL(blob);
+  document.getElementById("customCSSInject").href = customCSSURL;
+});

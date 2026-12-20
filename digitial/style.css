@@ -5,7 +5,16 @@ body {
     height: 100%;
     font-family: Arial;
     text-align: center;
-    background-color: white;
+}
+
+#Background {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color:white;
 }
 
 label {
@@ -26,6 +35,11 @@ label {
     display: flex;
     justify-content: center;
     align-items: center;
+
+    position: absolute;
+    margin: 0px;
+    font-family: Arial;
+    text-align: center;
 }
 
 .topBar {
@@ -217,4 +231,16 @@ label {
     width: 40px;
     height: 27px;
     background: none;
+}
+
+#cssEditor {
+    width: 100%;
+    height: 200px;
+}
+
+.customCSS {
+    width: 100%;
+    text-align: left;
+    display: block;
+
 }
