@@ -76,11 +76,11 @@ document.getElementById("showSecondsCheckbox").addEventListener("change", functi
   }
 });
 
-document.getElementById("backgroundColorSelector").addEventListener("change", function () {
+document.getElementById("backgroundColorSelector").addEventListener("input", function () {
   document.getElementById("Background").style.backgroundColor = this.value;
 });
 
-document.getElementById("textColorSelector").addEventListener("change", function () {
+document.getElementById("textColorSelector").addEventListener("input", function () {
   document.getElementById("clock").style.color = this.value;
 });
 
@@ -89,9 +89,35 @@ cssEditor.setTheme("ace/theme/chrome");
 cssEditor.session.setMode("ace/mode/css");
 document.getElementById('cssEditor').style.fontSize = '12px';
 
-cssEditor.on("change", function () {
-  const customCSSValue = cssEditor.getValue().toString();
-  const blob = new Blob([customCSSValue]);
-  const customCSSURL = URL.createObjectURL(blob);
-  document.getElementById("customCSSInject").href = customCSSURL;
+cssEditor.session.setValue("/* Custom CSS */\n\n#Background {\n/* CSS Control the Background */\n\n}\n\n#clock {\n/* CSS Control the Clock Font */\n\n}");
+
+document.getElementById("saveCSS").addEventListener("click", function () {
+
+  const customCSSValue = cssEditor.getValue();
+  document.getElementById("customCSSInject").innerText = customCSSValue;
+
+});
+
+document.getElementById("textSizePreviewLabel").textContent = `Size: ${document.getElementById("textSizeSelectSlider").value}px`;
+
+document.getElementById("textSizeSelectSlider").addEventListener("input", function () {
+  document.getElementById("textSizePreviewLabel").textContent = `Size: ${this.value.toString().padStart(3, "0")}px`;
+  document.getElementById("clock").style.fontSize = `${this.value}px`;
+});
+
+let isSettingsOpened = false;
+document.getElementById("themeSelectorPopup").style.top="-1000px"
+
+document.getElementById("settingsButton").addEventListener("click", function () {
+  document.getElementById("themeSelectorPopup").style.transition = "0.1s";
+
+  if (!isSettingsOpened) {
+    isSettingsOpened = true;
+    document.getElementById("themeSelectorPopup").style.top="56px"
+    document.getElementById("settingsButton").textContent = "Close";
+  } else {
+    isSettingsOpened = false;
+    document.getElementById("themeSelectorPopup").style.top="-1000px"
+    document.getElementById("settingsButton").textContent = "Settings";
+  }
 });
