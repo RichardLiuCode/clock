@@ -131,8 +131,13 @@ document.getElementById("saveCSS").addEventListener("click", function () {
   const url = new URL(window.location.href);
   url.searchParams.set("customcss", encodeURIComponent(customCSSValue));
   window.history.replaceState({}, "", url);
+   if (!customCSSValue||customCSSValue=="") {
+    console.log("9")
+    const url = new URL(window.location.href);
+    url.searchParams.delete("customcss");
+    window.history.replaceState({}, "", url);
+  }
   document.getElementById("customCSSInject").innerText = customCSSValue;
-
 });
 
 document.getElementById("textSizePreviewLabel").textContent = `Size: ${document.getElementById("textSizeSelectSlider").value}px`;
