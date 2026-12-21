@@ -24,22 +24,35 @@ window.addEventListener("load", function () {
     setTimeout(function () {
       if (cssEditor) {
         cssEditor.session.setValue(decodeURIComponent(new URLSearchParams(searchParams).get("customcss")));
-
       }
     }, 100);
     setTimeout(function () {
       if (cssEditor) {
         cssEditor.session.setValue(decodeURIComponent(new URLSearchParams(searchParams).get("customcss")));
-
       }
     }, 1000);
   }
+
+
+  if (new URLSearchParams(searchParams).get("displaymode") == "true" || window.parent != window.self) {
+    document.getElementsByClassName("topBar")[0].remove();
+    document.getElementById("themeSelectorPopup").style.display = "none";
+    if (window.parent == window.self) {
+      document.body.style.cursor = "none";
+      document.addEventListener("click", function () {
+        document.body.requestFullscreen();
+      });
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        document.body.requestFullscreen();
+      });
+      document.addEventListener("keydown", function (e) {
+        e.preventDefault();
+      });
+    }
+  }
 });
 function updateClock() {
-  if (window.parent != window.self) {
-    document.getElementsByClassName("topBar")[0].style.display = "none";
-  }
-
   const urlSearchParams = new URLSearchParams(window.location.search);
   let twelveHours = urlSearchParams.get("12hours");
   let showSeconds = urlSearchParams.get("showSeconds");
@@ -131,8 +144,8 @@ document.getElementById("saveCSS").addEventListener("click", function () {
   const url = new URL(window.location.href);
   url.searchParams.set("customcss", encodeURIComponent(customCSSValue));
   window.history.replaceState({}, "", url);
-   if (!customCSSValue||customCSSValue=="") {
-    console.log("9")
+  if (!customCSSValue || customCSSValue == "") {
+    console.log("9");
     const url = new URL(window.location.href);
     url.searchParams.delete("customcss");
     window.history.replaceState({}, "", url);
