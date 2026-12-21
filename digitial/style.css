@@ -205,6 +205,18 @@ label {
     overflow-y: auto;
 }
 
+#themeSelectorPopup::-webkit-scrollbar {
+    appearance: none;
+    width: 10px;
+    background-color:rgba(255, 255, 255, 0.162);
+    border-right-radius: 5px;
+}
+
+#themeSelectorPopup::-webkit-scrollbar-thumb{
+background-color: white;
+border-radius:5px;
+}
+
 #themeSelectorPopup .themeSelectorWrapper {
     padding: 10px;
 }

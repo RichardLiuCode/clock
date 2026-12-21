@@ -154,7 +154,7 @@ document.getElementById("saveCSS").addEventListener("click", function () {
   const url = new URL(window.location.href);
   url.searchParams.set("customcss", encodeURIComponent(customCSSValue));
   window.history.replaceState({}, "", url);
-  if (!customCSSValue || customCSSValue == "") {
+  if (!customCSSValue || customCSSValue == "" || customCSSValue == "/* Custom CSS */\n\n#Background {\n/* CSS Control the Background */\n\n}\n\n#clock {\n/* CSS Control the Clock Font */\n\n}") {
     console.log("9");
     const url = new URL(window.location.href);
     url.searchParams.delete("customcss");
