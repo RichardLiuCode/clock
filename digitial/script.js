@@ -207,8 +207,8 @@ document.getElementById("settingsButton").addEventListener("click", function () 
 document.getElementById("openDisplayModeBtn").addEventListener("click", function () {
   const url = new URL(window.location.href);
   url.searchParams.set("displaymode", "true");
-  const prompt = confirm(`Activate Display Mode\n- Keyboard Shortcut will be disable\n- Cursor will be hide\n- Contextmenu will be disable\n- You can press ESC or Escape to exit.`);
+  const prompt = confirm(`Activate Display Mode\n- Keyboard Shortcut will be disable\n- Cursor will be hide\n- Contextmenu will be disable\n----\n- Press anywhere to launch full screen\n- You can press ESC or Escape to exit.`);
   if (prompt) {
-    window.open(url);
+    window.location.href = url;
   }
 });
