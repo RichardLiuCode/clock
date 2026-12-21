@@ -18,6 +18,13 @@ body {
     background-color: white;
 }
 
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: white;
+}
+
 label {
     color: rgb(35, 39, 119);
 }
@@ -114,7 +121,7 @@ label {
     transition: 0.5s;
 }
 
-#settingsButton{
+#settingsButton {
     background-color: rgb(162, 197, 246);
     width: 98px;
     height: 26px;
@@ -194,6 +201,8 @@ label {
     z-index: 90;
     box-sizing: border-box;
     border-radius: 5px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
 }
 
 #themeSelectorPopup .themeSelectorWrapper {
@@ -290,7 +299,7 @@ label {
 
 #cssEditor {
     width: 100%;
-    height: 300px;
+    height: 200px;
     border-radius: 5px;
     border-color: rgb(4, 68, 146);
     border-style: solid;
