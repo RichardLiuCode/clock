@@ -40,19 +40,28 @@ window.addEventListener("load", function () {
   }
 
   if (new URLSearchParams(searchParams).get("displaymode") == "true") {
-      document.body.style.cursor = "none";
-      document.addEventListener("click", function () {
-        document.body.requestFullscreen();
-      });
-      document.addEventListener("contextmenu", function (e) {
-        e.preventDefault();
-        document.body.requestFullscreen();
-      });
-      document.addEventListener("keydown", function (e) {
-        e.preventDefault();
-      });
-    }
-    
+    document.body.style.cursor = "none";
+    document.addEventListener("click", function () {
+      document.body.requestFullscreen();
+    });
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      document.body.requestFullscreen();
+    });
+    document.addEventListener("keydown", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("fullscreenchange", function (e) {
+      console.log(e.key);
+      if (!document.fullscreenElement) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("displaymode");
+        window.location.href = url;
+      }
+    });
+  }
+
 });
 function updateClock() {
   const urlSearchParams = new URLSearchParams(window.location.search);
@@ -193,4 +202,13 @@ document.getElementById("settingsButton").addEventListener("click", function () 
     document.getElementById("settingsButton").textContent = "Settings";
   }
   updateEmbedURLDisplay();
+});
+
+document.getElementById("openDisplayModeBtn").addEventListener("click", function () {
+  const url = new URL(window.location.href);
+  url.searchParams.set("displaymode", "true");
+  const prompt = confirm(`Activate Display Mode\n- Keyboard Shortcut will be disable\n- Cursor will be hide\n- Contextmenu will be disable\n- You can press ESC or Escape to exit.`);
+  if (prompt) {
+    window.open(url);
+  }
 });
