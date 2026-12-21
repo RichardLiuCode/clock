@@ -88,9 +88,9 @@ function updateClock() {
 }
 
 function updateEmbedURLDisplay() {
- const url = new URL(window.location.href);
-    url.searchParams.set("embed", "true");
-    const embedURLSearchParams=url.searchParams
+  const url = new URL(window.location.href);
+  url.searchParams.set("embed", "true");
+  const embedURLSearchParams = url.searchParams;
   document.getElementById("embedURLDisplay").textContent = `<iframe src="${window.location.protocol}//${window.location.hostname}${window.location.port ? ":" + window.location.port : ""}${window.location.pathname}?${embedURLSearchParams}" style="border:none"></iframe>`;
 }
 
@@ -108,8 +108,9 @@ document.getElementById("twelveAndTwentyFourHoursCheckbox").addEventListener("ch
     const url = new URL(window.location.href);
     url.searchParams.set("12hours", "true");
     window.history.replaceState({}, "", url);
-
   }
+
+  updateEmbedURLDisplay();
 });
 
 document.getElementById("showSecondsCheckbox").addEventListener("change", function () {
