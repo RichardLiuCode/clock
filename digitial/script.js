@@ -34,10 +34,10 @@ window.addEventListener("load", function () {
   }
 
 
-  if (new URLSearchParams(searchParams).get("displaymode") == "true"||new URLSearchParams(searchParams).get("embed") == "true" || window.parent != window.self) {
+  if (new URLSearchParams(searchParams).get("displaymode") == "true" || new URLSearchParams(searchParams).get("embed") == "true" || window.parent != window.self) {
     document.getElementsByClassName("topBar")[0].remove();
     document.getElementById("themeSelectorPopup").style.display = "none";
-    if (window.parent == window.self&&new URLSearchParams(searchParams).get("embed") != "true") {
+    if (window.parent == window.self && new URLSearchParams(searchParams).get("embed") != "true") {
       document.body.style.cursor = "none";
       document.addEventListener("click", function () {
         document.body.requestFullscreen();
@@ -83,8 +83,15 @@ function updateClock() {
   if (twelveHours == "true") {
     timeString += ` ${amOrpm}`;
   }
-  document.title = timeString;
   document.getElementById("clock").innerHTML = timeString;
+
+}
+
+function updateEmbedURLDisplay() {
+ const url = new URL(window.location.href);
+    url.searchParams.set("embed", "true");
+    const embedURLSearchParams=url.searchParams
+  document.getElementById("embedURLDisplay").textContent = `<iframe src="${window.location.protocol}//${window.location.hostname}${window.location.port ? ":" + window.location.port : ""}${window.location.pathname}?${embedURLSearchParams}" style="border:none"></iframe>`;
 }
 
 setInterval(function () {
@@ -114,8 +121,8 @@ document.getElementById("showSecondsCheckbox").addEventListener("change", functi
     const url = new URL(window.location.href);
     url.searchParams.set("showSeconds", "false");
     window.history.replaceState({}, "", url);
-
   }
+  updateEmbedURLDisplay();
 });
 
 document.getElementById("backgroundColorSelector").addEventListener("input", function () {
@@ -123,6 +130,7 @@ document.getElementById("backgroundColorSelector").addEventListener("input", fun
   url.searchParams.set("backgroundcolor", encodeURIComponent(this.value));
   window.history.replaceState({}, "", url);
   document.getElementById("Background").style.backgroundColor = this.value;
+  updateEmbedURLDisplay();
 });
 
 document.getElementById("textColorSelector").addEventListener("input", function () {
@@ -130,6 +138,7 @@ document.getElementById("textColorSelector").addEventListener("input", function 
   url.searchParams.set("textcolor", encodeURIComponent(this.value));
   window.history.replaceState({}, "", url);
   document.getElementById("clock").style.color = this.value;
+  updateEmbedURLDisplay();
 });
 
 let cssEditor = ace.edit("cssEditor");
@@ -151,6 +160,7 @@ document.getElementById("saveCSS").addEventListener("click", function () {
     window.history.replaceState({}, "", url);
   }
   document.getElementById("customCSSInject").innerText = customCSSValue;
+  updateEmbedURLDisplay();
 });
 
 document.getElementById("textSizePreviewLabel").textContent = `Size: ${document.getElementById("textSizeSelectSlider").value}px`;
@@ -161,6 +171,7 @@ document.getElementById("textSizeSelectSlider").addEventListener("input", functi
   window.history.replaceState({}, "", url);
   document.getElementById("textSizePreviewLabel").textContent = `Size: ${this.value.toString().padStart(3, "0")}px`;
   document.getElementById("clock").style.fontSize = `${this.value}px`;
+  updateEmbedURLDisplay();
 });
 
 let isSettingsOpened = false;
@@ -178,4 +189,5 @@ document.getElementById("settingsButton").addEventListener("click", function () 
     document.getElementById("themeSelectorPopup").style.top = "-1000px";
     document.getElementById("settingsButton").textContent = "Settings";
   }
+  updateEmbedURLDisplay();
 });
