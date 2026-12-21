@@ -208,13 +208,13 @@ label {
 #themeSelectorPopup::-webkit-scrollbar {
     appearance: none;
     width: 10px;
-    background-color:rgba(255, 255, 255, 0.162);
+    background-color: rgba(255, 255, 255, 0.162);
     border-right-radius: 5px;
 }
 
-#themeSelectorPopup::-webkit-scrollbar-thumb{
-background-color: white;
-border-radius:5px;
+#themeSelectorPopup::-webkit-scrollbar-thumb {
+    background-color: white;
+    border-radius: 5px;
 }
 
 #themeSelectorPopup .themeSelectorWrapper {
@@ -333,6 +333,8 @@ border-radius:5px;
     border-radius: 5px;
     border-width: 1px;
     border-color: rgb(4, 68, 146);
+    background-color: rgb(105, 156, 213);
+    color: rgb(4, 68, 146);
 }
 
 .shareBlock {
