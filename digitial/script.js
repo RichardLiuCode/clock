@@ -34,10 +34,10 @@ window.addEventListener("load", function () {
   }
 
 
-  if (new URLSearchParams(searchParams).get("displaymode") == "true" || window.parent != window.self) {
+  if (new URLSearchParams(searchParams).get("displaymode") == "true"||new URLSearchParams(searchParams).get("embed") == "true" || window.parent != window.self) {
     document.getElementsByClassName("topBar")[0].remove();
     document.getElementById("themeSelectorPopup").style.display = "none";
-    if (window.parent == window.self) {
+    if (window.parent == window.self&&new URLSearchParams(searchParams).get("embed") != "true") {
       document.body.style.cursor = "none";
       document.addEventListener("click", function () {
         document.body.requestFullscreen();
