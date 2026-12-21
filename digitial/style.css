@@ -325,7 +325,8 @@ label {
 
 }
 
-#saveCSS {
+#saveCSS,
+#openDisplayModeBtn {
     cursor: pointer;
     width: 100px;
     height: 30px;
@@ -366,4 +367,14 @@ label {
     overflow-wrap: anywhere;
     word-break: break-word;
 
+}
+
+.displaymodedescription {
+    font-size: 14px;
+    color: rgb(4, 68, 146);
+    ;
+}
+
+#openDisplayModeBtn {
+    width: 160px;
 }
