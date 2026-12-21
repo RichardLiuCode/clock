@@ -1,9 +1,38 @@
 let amOrpm = "A.M.";
 window.addEventListener("load", function () {
-  if (!window.location.search) {
+  const searchParams = window.location.search;
+  if (!searchParams) {
     const url = new URL(window.location.href);
     url.searchParams.set("12hours", "true");
     window.history.replaceState({}, "", url);
+  }
+  if (new URLSearchParams(searchParams).get("fontsize")) {
+    document.getElementById("clock").style.fontSize = new URLSearchParams(searchParams).get("fontsize") + "px";
+  }
+
+  if (new URLSearchParams(searchParams).get("backgroundcolor")) {
+    document.getElementById("Background").style.backgroundColor = decodeURIComponent(new URLSearchParams(searchParams).get("backgroundcolor"));
+  }
+
+
+  if (new URLSearchParams(searchParams).get("textcolor")) {
+    document.getElementById("clock").style.color = decodeURIComponent(new URLSearchParams(searchParams).get("textcolor"));
+  }
+
+  if (new URLSearchParams(searchParams).get("customcss")) {
+    document.getElementById("customCSSInject").innerText = decodeURIComponent(new URLSearchParams(searchParams).get("customcss"));
+    setTimeout(function () {
+      if (cssEditor) {
+        cssEditor.session.setValue(decodeURIComponent(new URLSearchParams(searchParams).get("customcss")));
+
+      }
+    }, 100);
+    setTimeout(function () {
+      if (cssEditor) {
+        cssEditor.session.setValue(decodeURIComponent(new URLSearchParams(searchParams).get("customcss")));
+
+      }
+    }, 1000);
   }
 });
 function updateClock() {
@@ -77,10 +106,16 @@ document.getElementById("showSecondsCheckbox").addEventListener("change", functi
 });
 
 document.getElementById("backgroundColorSelector").addEventListener("input", function () {
+  const url = new URL(window.location.href);
+  url.searchParams.set("backgroundcolor", encodeURIComponent(this.value));
+  window.history.replaceState({}, "", url);
   document.getElementById("Background").style.backgroundColor = this.value;
 });
 
 document.getElementById("textColorSelector").addEventListener("input", function () {
+  const url = new URL(window.location.href);
+  url.searchParams.set("textcolor", encodeURIComponent(this.value));
+  window.history.replaceState({}, "", url);
   document.getElementById("clock").style.color = this.value;
 });
 
@@ -92,8 +127,10 @@ document.getElementById('cssEditor').style.fontSize = '12px';
 cssEditor.session.setValue("/* Custom CSS */\n\n#Background {\n/* CSS Control the Background */\n\n}\n\n#clock {\n/* CSS Control the Clock Font */\n\n}");
 
 document.getElementById("saveCSS").addEventListener("click", function () {
-
   const customCSSValue = cssEditor.getValue();
+  const url = new URL(window.location.href);
+  url.searchParams.set("customcss", encodeURIComponent(customCSSValue));
+  window.history.replaceState({}, "", url);
   document.getElementById("customCSSInject").innerText = customCSSValue;
 
 });
@@ -101,23 +138,26 @@ document.getElementById("saveCSS").addEventListener("click", function () {
 document.getElementById("textSizePreviewLabel").textContent = `Size: ${document.getElementById("textSizeSelectSlider").value}px`;
 
 document.getElementById("textSizeSelectSlider").addEventListener("input", function () {
+  const url = new URL(window.location.href);
+  url.searchParams.set("fontsize", encodeURIComponent(this.value));
+  window.history.replaceState({}, "", url);
   document.getElementById("textSizePreviewLabel").textContent = `Size: ${this.value.toString().padStart(3, "0")}px`;
   document.getElementById("clock").style.fontSize = `${this.value}px`;
 });
 
 let isSettingsOpened = false;
-document.getElementById("themeSelectorPopup").style.top="-1000px"
+document.getElementById("themeSelectorPopup").style.top = "-1000px";
 
 document.getElementById("settingsButton").addEventListener("click", function () {
   document.getElementById("themeSelectorPopup").style.transition = "0.1s";
 
   if (!isSettingsOpened) {
     isSettingsOpened = true;
-    document.getElementById("themeSelectorPopup").style.top="56px"
+    document.getElementById("themeSelectorPopup").style.top = "56px";
     document.getElementById("settingsButton").textContent = "Close";
   } else {
     isSettingsOpened = false;
-    document.getElementById("themeSelectorPopup").style.top="-1000px"
+    document.getElementById("themeSelectorPopup").style.top = "-1000px";
     document.getElementById("settingsButton").textContent = "Settings";
   }
 });
